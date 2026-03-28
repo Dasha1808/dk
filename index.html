@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ШиноПрофи | Профессиональный шиномонтаж 24/7</title>
+    <!-- Google Fonts + Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0c10;
+            color: #eef2ff;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header - стиль из Figma */
+        header {
+            background: rgba(1, 1, 1, 0.85);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 59, 48, 0.25);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-icon {
+            background: linear-gradient(135deg, #ff3b30, #ff6b4a);
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 18px rgba(255,59,48,0.5);
+        }
+        .logo-icon i {
+            font-size: 24px;
+            color: white;
+        }
+        .logo-text {
+            font-size: 1.7rem;
+            font-weight: 800;
+            background: linear-gradient(142deg, #fff 0%, #ff3b30 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #eef2ff;
+            font-weight: 500;
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: #ff3b30;
+        }
+
+        .phone-header {
+            background: linear-gradient(135deg, #ff3b30 0%, #e62e24 100%);
+            padding: 8px 22px;
+            border-radius: 40px;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+            box-shadow: 0 4px 14px rgba(255,59,48,0.4);
+        }
+        .phone-header:hover {
+            transform: scale(1.02);
+            background: linear-gradient(135deg, #ff554a, #ff3b30);
+        }
+
+        /* Hero Section с градиентами из Figma */
+        .hero {
+            background: linear-gradient(107deg, #0a0c10 25%, rgba(0,0,0,0.65)), url('https://images.unsplash.com/photo-1580273916550-e323be2ae537?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;
+            padding: 90px 0 110px;
+            position: relative;
+            border-bottom: 1px solid rgba(255,59,48,0.2);
+        }
+        .hero:before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 70%;
+            height: 130%;
+            background: radial-gradient(59.7% 91.4%, rgba(255,59,48,0.12) 0%, rgba(255,59,48,0) 70%);
+            pointer-events: none;
+        }
+        .hero-content {
+            max-width: 620px;
+            position: relative;
+            z-index: 2;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,59,48,0.15);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,59,48,0.3);
+            border-radius: 60px;
+            padding: 8px 20px;
+            font-size: 0.85rem;
+            color: #ff3b30;
+            font-weight: 500;
+            margin-bottom: 24px;
+        }
+        .hero-badge i {
+            margin-right: 8px;
+            font-size: 11px;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+        .gradient-text {
+            background: linear-gradient(160.6deg, #fff 0%, #ffb8a8 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .gradient-orange {
+            background: linear-gradient(119.5deg, #ff3b30 0%, #ff8a5c 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            color: #b0b0c0;
+            margin-bottom: 32px;
+            line-height: 1.5;
+        }
+        .btn-group {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #ff3b30 0%, #e62e24 100%);
+            padding: 14px 32px;
+            border-radius: 40px;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+            box-shadow: 0 8px 18px rgba(255,59,48,0.4);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 26px rgba(255,59,48,0.5);
+        }
+        .btn-outline {
+            border: 1.5px solid #ff3b30;
+            background: rgba(255,59,48,0.05);
+            backdrop-filter: blur(2px);
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #ff3b30;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .btn-outline:hover {
+            background: rgba(255,59,48,0.15);
+            transform: translateY(-2px);
+        }
+
+        /* Stats блок из Figma */
+        .stats-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 56px;
+            border-left: 2px solid #ff3b30;
+            padding-left: 24px;
+        }
+        .stat-item {
+            flex: 1;
+            min-width: 140px;
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #ff3b30;
+            line-height: 1.2;
+        }
+        .stat-label {
+            font-size: 0.9rem;
+            color: #fff;
+            opacity: 0.8;
+            margin-top: 6px;
+        }
+
+        /* Services */
+        .section {
+            padding: 80px 0;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        .section-sub {
+            text-align: center;
+            color: #9a9aac;
+            max-width: 680px;
+            margin: 0 auto 56px;
+            font-size: 1rem;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+        }
+        .service-card {
+            background: rgba(255,255,255,0.02);
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 28px;
+            padding: 32px 24px;
+            text-align: center;
+            transition: 0.25s ease;
+            box-shadow: 0 12px 24px -12px rgba(0,0,0,0.4);
+        }
+        .service-card:hover {
+            border-color: rgba(255,59,48,0.5);
+            transform: translateY(-6px);
+            background: rgba(255,59,48,0.03);
+        }
+        .service-icon {
+            font-size: 3rem;
+            color: #ff3b30;
+            margin-bottom: 20px;
+        }
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+        .service-card p {
+            color: #b9c3d4;
+            line-height: 1.5;
+        }
+        .price-tag {
+            margin-top: 20px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: #ff8a5c;
+        }
+
+        /* Gallery */
+        .gallery {
+            background: #0e1118;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            margin-top: 20px;
+        }
+        .gallery-item {
+            border-radius: 24px;
+            overflow: hidden;
+            height: 240px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.4);
+            transition: 0.3s;
+            border: 1px solid rgba(255,59,48,0.2);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Features grid */
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 28px;
+            margin-top: 40px;
+        }
+        .feature {
+            flex: 1;
+            min-width: 200px;
+            background: rgba(255,255,255,0.02);
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 32px 20px;
+            border-radius: 28px;
+            text-align: center;
+        }
+        .feature i {
+            font-size: 2.6rem;
+            color: #ff3b30;
+            margin-bottom: 20px;
+        }
+        .feature h4 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+
+        /* Contact + booking blend */
+        .contact-block {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 48px;
+            background: rgba(18,20,28,0.7);
+            backdrop-filter: blur(4px);
+            border-radius: 48px;
+            padding: 48px 40px;
+            margin-top: 30px;
+            border: 1px solid rgba(255,59,48,0.2);
+        }
+        .contact-info {
+            flex: 1;
+        }
+        .contact-info h3 {
+            font-size: 1.9rem;
+            margin-bottom: 24px;
+        }
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+        .contact-detail i {
+            font-size: 1.6rem;
+            color: #ff3b30;
+            width: 40px;
+        }
+        .map-placeholder {
+            flex: 1;
+            background: #1e2432;
+            border-radius: 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(255,59,48,0.4);
+        }
+        .booking-card {
+            background: rgba(18,20,28,0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            padding: 28px;
+            margin-top: 48px;
+            border: 1px solid rgba(255,59,48,0.3);
+        }
+        .booking-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 60px;
+            padding: 14px 24px;
+            color: white;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #ff3b30;
+        }
+        .submit-btn {
+            background: linear-gradient(135deg, #ff3b30, #e62e24);
+            width: 100%;
+            padding: 14px;
+            border-radius: 60px;
+            font-weight: 700;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+        .submit-btn:hover {
+            opacity: 0.92;
+            transform: scale(0.99);
+        }
+        .work-schedule {
+            background: rgba(0,0,0,0.4);
+            border-radius: 28px;
+            padding: 24px;
+            margin-top: 24px;
+        }
+        .schedule-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        footer {
+            background: #010101;
+            padding: 48px 0 32px;
+            text-align: center;
+            border-top: 1px solid rgba(255,59,48,0.2);
+            color: #7a7a8a;
+        }
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; }
+            .hero h1 { font-size: 2.2rem; }
+            .section-title { font-size: 2rem; }
+            .stats-row { flex-direction: column; gap: 20px; }
+            .contact-block { padding: 28px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-car-tire"></i></div>
+                <span class="logo-text">ШиноПрофи</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#services">Услуги</a></li>
+                <li><a href="#gallery">Фото</a></li>
+                <li><a href="#advantages">Преимущества</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+            <a href="tel:+79123456789" class="phone-header"><i class="fas fa-phone-alt"></i> +7 (912) 345-67-89</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Hero Section с дизайном Figma -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge"><i class="fas fa-map-marker-alt"></i> Красноярск · Работаем 24/7 · 2026</div>
+                <h1>
+                    <span class="gradient-text">Профессиональный</span><br>
+                    <span class="gradient-orange">шиномонтаж</span> и <span class="gradient-text">балансировка</span>
+                </h1>
+                <p>Сезонная смена резины, ремонт проколов, правка дисков — быстро, качественно, с гарантией. Онлайн-запись 24/7.</p>
+                <div class="btn-group">
+                    <a href="#booking-form" class="btn-primary"><i class="fas fa-calendar-check"></i> Записаться онлайн</a>
+                    <a href="#services" class="btn-outline"><i class="fas fa-wrench"></i> Наши услуги</a>
+                </div>
+                <!-- Статистика как в Figma -->
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">лет опыта</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">12 000+</div>
+                        <div class="stat-label">довольных клиентов</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">30 мин</div>
+                        <div class="stat-label">средняя запись</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Услуги -->
+    <section id="services" class="section">
+        <div class="container">
+            <h2 class="section-title">Что мы <span class="gradient-orange">предлагаем</span></h2>
+            <div class="section-sub">Современное оборудование, опытные мастера и выгодные цены</div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-exchange-alt"></i></div>
+                    <h3>Сезонная смена шин</h3>
+                    <p>Шиномонтаж легковых и внедорожников. Снятие/установка, балансировка, хранение.</p>
+                    <div class="price-tag">от 1 500 ₽</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-balance-scale"></i></div>
+                    <h3>Компьютерная балансировка</h3>
+                    <p>Точная балансировка колес, снижение вибрации, увеличение ресурса покрышек.</p>
+                    <div class="price-tag">от 300 ₽/колесо</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-tools"></i></div>
+                    <h3>Ремонт проколов</h3>
+                    <p>Ремонт шин (жгут, грибок, камерный метод) любой сложности.</p>
+                    <div class="price-tag">от 500 ₽</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-magic"></i></div>
+                    <h3>Правка дисков</h3>
+                    <p>Восстановление геометрии литых и стальных дисков, устранение вмятин.</p>
+                    <div class="price-tag">от 900 ₽</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Галерея с картинками -->
+    <section id="gallery" class="section gallery">
+        <div class="container">
+            <h2 class="section-title">Фото <span class="gradient-orange">наших работ</span></h2>
+            <div class="section-sub">Современное оборудование, аккуратность и профессионализм</div>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1590668306100-afaa6aee8c26?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Процесс шиномонтажа"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1629666450890-3c679a5dfa4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Балансировка колеса"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1584308666744-00d4cde9a7c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Снятие покрышки"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1625047509168-a7026f36de04?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Сезонная смена резины"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Преимущества (стиль Figma) -->
+    <section id="advantages" class="section">
+        <div class="container">
+            <h2 class="section-title">Почему <span class="gradient-orange">выбирают нас</span></h2>
+            <div class="features">
+                <div class="feature"><i class="fas fa-clock"></i><h4>Быстрая запись</h4><p>Приезжайте в удобное время, без очередей</p></div>
+                <div class="feature"><i class="fas fa-shield-alt"></i><h4>Гарантия 6 мес</h4><p>На все виды работ и балансировку</p></div>
+                <div class="feature"><i class="fas fa-microchip"></i><h4>Новое оборудование</h4><p>Стенды Hofmann, SICE, бесконтактная правка</p></div>
+                <div class="feature"><i class="fas fa-couch"></i><h4>Зона ожидания</h4><p>Wi-Fi, кофе, комфортная зона отдыха</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Онлайн-запись + график + контакты (Figma style) -->
+    <section id="contacts" class="section">
+        <div class="container">
+            <h2 class="section-title">Запишитесь <span class="gradient-orange">прямо сейчас</span></h2>
+            <div class="section-sub">Оставьте заявку — мы перезвоним, чтобы подтвердить время. Или позвоните сами!</div>
+            
+            <div class="contact-block">
+                <div class="contact-info">
+                    <h3>Ждём вас в гости!</h3>
+                    <div class="contact-detail"><i class="fas fa-map-marker-alt"></i><div><strong>Адрес:</strong> г. Красноярск, ул. Автомобильная, д. 15, стр. 2</div></div>
+                    <div class="contact-detail"><i class="fas fa-phone-alt"></i><div><strong>Телефон:</strong> +7 (495) 123-45-67 <br><span style="font-size:0.85rem;">(круглосуточно)</span></div></div>
+                    <div class="contact-detail"><i class="fab fa-whatsapp"></i><div><strong>WhatsApp / Telegram:</strong> +7 (925) 777-88-99</div></div>
+                    <div class="contact-detail"><i class="far fa-clock"></i><div><strong>Режим работы:</strong> Пн-Пт: 08:00–22:00, Сб-Вс: 09:00–21:00, выезд 24/7</div></div>
+                    <a href="tel:+79123456789" class="btn-primary" style="display:inline-flex; margin-top:16px;"><i class="fas fa-phone"></i> Позвонить сейчас</a>
+                </div>
+                <div class="map-placeholder">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h4>Мы на карте</h4>
+                    <p>Красноярск, ул. Автомобильная 15</p>
+                    <div style="background:#2a3346; width:100%; border-radius:24px; padding:12px; font-size:0.85rem;"><i class="fas fa-location-dot"></i> 56.0106, 92.8526 — 5 минут от центра</div>
+                    <div style="font-size:0.8rem; margin-top:8px;">📍 Яндекс.Карты / Google Maps — "ШиноПрофи"</div>
+                </div>
+            </div>
+
+            <!-- Форма записи и график -->
+            <div class="booking-card" id="booking-form">
+                <div class="booking-title"><i class="fas fa-calendar-alt" style="color:#ff3b30;"></i> Быстрая запись</div>
+                <form id="appointmentForm">
+                    <div class="form-group"><input type="text" placeholder="Ваше имя *" id="nameInput" required></div>
+                    <div class="form-group"><input type="tel" placeholder="Номер телефона *" id="phoneInput" required></div>
+                    <div class="form-group">
+                        <select id="serviceSelect">
+                            <option value="Сезонная смена резины">Сезонная смена резины</option>
+                            <option value="Балансировка колёс">Балансировка колёс</option>
+                            <option value="Ремонт проколов">Ремонт проколов</option>
+                            <option value="Правка дисков">Правка дисков</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="submit-btn">Отправить заявку</button>
+                    <p style="font-size:0.7rem; text-align:center; margin-top:12px; color:#8a8a9a;">Нажимая кнопку, вы соглашаетесь с политикой обработки данных.</p>
+                </form>
+                <div class="work-schedule">
+                    <div style="font-weight:700; margin-bottom:12px;"><i class="far fa-clock"></i> График работы</div>
+                    <div class="schedule-item"><span>Понедельник – Пятница</span><span style="color:#ff8a5c;">08:00 – 22:00</span></div>
+                    <div class="schedule-item"><span>Суббота</span><span style="color:#ff8a5c;">09:00 – 21:00</span></div>
+                    <div class="schedule-item"><span>Воскресенье</span><span style="color:#ff8a5c;">10:00 – 20:00</span></div>
+                    <div class="schedule-item"><span>Круглосуточный выезд</span><span style="color:#ff8a5c;">24/7</span></div>
+                    <div style="margin-top:16px; font-size:0.85rem;"><i class="fas fa-credit-card"></i> Принимаем карты, наличные, безнал</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA секция как в Figma -->
+    <section style="margin: 40px auto 80px;">
+        <div class="container">
+            <div style="background: linear-gradient(135deg, #ff3b30 0%, #b91c1c 100%); border-radius: 48px; padding: 56px 32px; text-align: center;">
+                <h2 style="font-size: 2rem; font-weight:800; color:white;">Готовы доверить свой автомобиль профессионалам?</h2>
+                <p style="margin-top: 16px; opacity:0.95;">Запишитесь онлайн или позвоните нам — мы ждем вас!</p>
+                <a href="tel:+79123456789" class="btn-primary" style="background:white; color:#ff3b30; margin-top:28px; display:inline-flex; box-shadow:none;"><i class="fas fa-phone-alt"></i> Позвонить сейчас</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p><i class="fas fa-copyright"></i> 2026 ШиноПрофи — Профессиональный шиномонтаж в Красноярске. Все права защищены.</p>
+        <p style="margin-top: 12px; font-size: 0.8rem;">*Цены указаны ориентировочно, уточняйте по телефону.</p>
+    </div>
+</footer>
+
+<script>
+    // Плавный скролл
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href === "#" || href === "") return;
+            const target = document.querySelector(href);
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // Обработка формы
+    const form = document.getElementById('appointmentForm');
+    if(form) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('nameInput')?.value.trim();
+            const phone = document.getElementById('phoneInput')?.value.trim();
+            const service = document.getElementById('serviceSelect')?.value;
+            if(!name || !phone) {
+                alert('Пожалуйста, заполните имя и телефон');
+                return;
+            }
+            alert(`Спасибо, ${name}! Ваша заявка на услугу "${service}" принята. Мы перезвоним вам в ближайшее время.`);
+            form.reset();
+        });
+    }
+
+    // Анимация появления
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0px)';
+            }
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.service-card, .feature, .gallery-item, .stat-item').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(20px)';
+        el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        observer.observe(el);
+    });
+    window.addEventListener('load', () => {
+        document.querySelectorAll('.service-card, .feature, .gallery-item, .stat-item').forEach(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight - 100) {
+                el.style.opacity = '1';
+                el.style.transform = 'translateY(0px)';
+            }
+        });
+    });
+</script>
+</body>
+</html>
